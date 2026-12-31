@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111210">
   <meta name="description" content="Conserto de celulares, limpeza de consoles e PCs, manutenção de computadores e criação de sites e banners. Fale com WRC Tech pelo WhatsApp.">
+  <meta name="google-site-verification" content="btA0gTiZcrjH0coFhOecsqOsr03AEzmek6OXvdBX3wk">
   <title>WRC Tech — Tecnologia em boas mãos</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -158,6 +159,8 @@
       .contact { padding: 80px 0; }
       .contact-layout { align-items: flex-start; flex-direction: column; }
       .contact-actions { gap: 17px; margin-top: 8px; }
+      .chat-launcher { right: 16px; bottom: 16px; }
+      .chat-panel { right: 16px; bottom: 76px; width: calc(100vw - 32px); height: min(560px, calc(100svh - 98px)); min-height: 360px; }
     }
     @media (max-width: 380px) {
       .shell { width: calc(100% - 32px); }
@@ -171,6 +174,35 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
     }
+    .chat-launcher { position: fixed; z-index: 40; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 9px; border: 1px solid var(--lime); border-radius: 999px; background: var(--lime); color: var(--ink); box-shadow: 0 8px 28px rgba(0,0,0,.32); font-size: 12px; font-weight: 800; cursor: pointer; transition: transform .2s, background .2s, color .2s; }
+    .chat-launcher:hover { transform: translateY(-3px); background: var(--ink); color: var(--lime); }
+    .chat-launcher-icon { display: grid; width: 29px; aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--ink); color: var(--lime); font: 17px var(--mono); }
+    .chat-panel { position: fixed; z-index: 39; right: 22px; bottom: 82px; display: flex; width: min(372px, calc(100vw - 32px)); height: min(560px, calc(100svh - 112px)); min-height: 380px; flex-direction: column; overflow: hidden; border: 1px solid var(--line); background: #151612; box-shadow: 0 18px 60px rgba(0,0,0,.48); transform-origin: right bottom; animation: chat-in .2s ease-out both; }
+    .chat-panel[hidden] { display: none; }
+    .chat-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; padding: 19px 18px 16px; border-bottom: 1px solid var(--line); }
+    .chat-eyebrow { margin: 0 0 7px; color: var(--lime); }
+    .chat-header h2 { margin: 0; font-size: 20px; line-height: 1.2; letter-spacing: 0; }
+    .chat-close { display: grid; flex: 0 0 32px; width: 32px; aspect-ratio: 1; place-items: center; border: 1px solid var(--line); background: transparent; color: var(--paper); font-size: 21px; cursor: pointer; }
+    .chat-close:hover { border-color: var(--lime); color: var(--lime); }
+    .chat-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; overflow-y: auto; padding: 18px; }
+    .chat-bubble { max-width: 92%; padding: 11px 12px; border: 1px solid var(--line); background: #20211d; color: #e4e4dc; font-size: 12px; line-height: 1.65; animation: chat-in .18s ease-out both; }
+    .chat-bubble p { margin: 0; white-space: pre-line; }
+    .chat-bubble--loading { color: var(--muted); }
+    .chat-bubble--user { align-self: flex-end; border-color: var(--lime); background: var(--lime); color: var(--ink); }
+    .chat-message-link { display: inline-flex; margin-top: 9px; color: var(--lime); font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+    .chat-bubble--user .chat-message-link { color: var(--ink); }
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chat-suggestion { padding: 8px 10px; border: 1px solid rgba(212,255,84,.42); background: transparent; color: var(--lime); font-size: 10px; cursor: pointer; transition: background .18s, color .18s; }
+    .chat-suggestion:hover { background: var(--lime); color: var(--ink); }
+    .chat-form { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); }
+    .chat-input { min-width: 0; flex: 1; padding: 11px 12px; border: 1px solid var(--line); border-radius: 0; outline: none; background: #10110f; color: var(--paper); font: 12px var(--sans); }
+    .chat-input:focus { border-color: var(--lime); }
+    .chat-input::placeholder { color: #85867d; }
+    .chat-send { display: grid; width: 40px; flex: 0 0 40px; place-items: center; border: 1px solid var(--lime); background: var(--lime); color: var(--ink); font: 20px var(--mono); cursor: pointer; }
+    .chat-send:disabled { cursor: wait; opacity: .55; }
+    .chat-note { margin: 0; padding: 0 14px 12px; color: #95968e; font: 9px/1.5 var(--mono); }
+    .chat-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    @keyframes chat-in { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 <body>
@@ -250,6 +282,16 @@
     </section>
   </main>
   <footer><div class="shell footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">W</span> WRC <span class="muted">TECH</span></a><span>© <span id="year">2026</span> WRC Tech</span><a href="https://www.instagram.com/wrc.souzax_/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div></footer>
+    <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="chat-panel" aria-expanded="false" aria-label="Abrir assistente de dúvidas" title="Abrir assistente de dúvidas"><span class="chat-launcher-icon" aria-hidden="true">?</span><span>Tirar dúvidas</span></button>
+    <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+      <header class="chat-header"><div><p class="chat-eyebrow mono">WRC TECH / GEMINI</p><h2 id="chat-title">Posso ajudar?</h2></div><button class="chat-close" id="chat-close" type="button" aria-label="Fechar assistente">×</button></header>
+      <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
+        <div class="chat-bubble"><p>Oi! Posso tirar dúvidas sobre os serviços. O que você quer saber?</p></div>
+        <div class="chat-suggestions" role="group" aria-label="Perguntas sugeridas"><button class="chat-suggestion" type="button" data-question="Quais serviços você faz?">Serviços</button><button class="chat-suggestion" type="button" data-question="Você limpa consoles?">Limpeza de consoles</button><button class="chat-suggestion" type="button" data-question="Você cria sites?">Criação de sites</button></div>
+      </div>
+      <form class="chat-form" id="chat-form"><label class="chat-sr-only" for="chat-input">Escreva sua dúvida</label><input class="chat-input" id="chat-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Escreva sua dúvida..." required><button class="chat-send" id="chat-send" type="submit" aria-label="Enviar dúvida">↑</button></form>
+      <p class="chat-note">Respostas via Gemini. Não envie dados pessoais. <a href="https://wa.me/5521971760267" target="_blank" rel="noopener">Valores e prazos no WhatsApp ↗</a></p>
+    </section>
   <script>
     const header = document.querySelector('.header');
     const progress = document.querySelector('.topline');
@@ -292,6 +334,100 @@
 
     document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
     document.querySelector('#year').textContent = new Date().getFullYear();
+
+    const chatLauncher = document.querySelector('#chat-launcher');
+    const chatPanel = document.querySelector('#chat-panel');
+    const chatClose = document.querySelector('#chat-close');
+    const chatForm = document.querySelector('#chat-form');
+    const chatInput = document.querySelector('#chat-input');
+    const chatSend = document.querySelector('#chat-send');
+    const chatMessages = document.querySelector('#chat-messages');
+    const chatSuggestions = document.querySelectorAll('.chat-suggestion');
+    const whatsappLink = 'https://wa.me/5521971760267?text=Oi%2C%20vim%20pelo%20site%20e%20tenho%20uma%20d%C3%BAvida';
+    const chatHistory = [];
+
+    function appendChatMessage(text, sender, link) {
+      const bubble = document.createElement('div');
+      bubble.classList.add('chat-bubble');
+      if (sender === 'user') bubble.classList.add('chat-bubble--user');
+
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      bubble.append(paragraph);
+
+      if (link) {
+        const anchor = document.createElement('a');
+        anchor.className = 'chat-message-link';
+        anchor.href = link.href;
+        anchor.target = '_blank';
+        anchor.rel = 'noopener';
+        anchor.textContent = link.label;
+        bubble.append(anchor);
+      }
+
+      chatMessages.append(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function setChatOpen(isOpen) {
+      chatPanel.hidden = !isOpen;
+      chatLauncher.setAttribute('aria-expanded', String(isOpen));
+      chatLauncher.setAttribute('aria-label', isOpen ? 'Fechar assistente de dúvidas' : 'Abrir assistente de dúvidas');
+      if (isOpen) chatInput.focus();
+      else chatLauncher.focus();
+    }
+
+    async function sendChatMessage(value) {
+      const question = value.trim();
+      if (!question || chatInput.disabled) return;
+
+      appendChatMessage(question, 'user');
+      chatInput.value = '';
+      chatInput.disabled = true;
+      chatSend.disabled = true;
+      chatHistory.push({ role: 'user', content: question });
+      chatHistory.splice(0, Math.max(0, chatHistory.length - 10));
+
+      const loadingBubble = document.createElement('div');
+      loadingBubble.className = 'chat-bubble chat-bubble--loading';
+      loadingBubble.setAttribute('role', 'status');
+      loadingBubble.textContent = 'Pensando...';
+      chatMessages.append(loadingBubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      try {
+        const response = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: chatHistory })
+        });
+        const data = await response.json();
+        if (!response.ok || typeof data.reply !== 'string') throw new Error('Gemini request failed');
+
+        chatHistory.push({ role: 'assistant', content: data.reply });
+        chatHistory.splice(0, Math.max(0, chatHistory.length - 10));
+        appendChatMessage(data.reply, 'assistant');
+      } catch {
+        const fallback = 'Não consegui acessar o Gemini agora. Tente novamente em instantes ou fale comigo pelo WhatsApp.';
+        chatHistory.push({ role: 'assistant', content: fallback });
+        appendChatMessage(fallback, 'assistant', { href: whatsappLink, label: 'Falar pelo WhatsApp ↗' });
+      } finally {
+        loadingBubble.remove();
+        chatInput.disabled = false;
+        chatSend.disabled = false;
+        chatInput.focus();
+      }
+    }
+
+    chatLauncher.addEventListener('click', () => setChatOpen(chatPanel.hidden));
+    chatClose.addEventListener('click', () => setChatOpen(false));
+    chatForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      sendChatMessage(chatInput.value);
+    });
+    chatSuggestions.forEach((button) => {
+      button.addEventListener('click', () => sendChatMessage(button.dataset.question || button.textContent));
+    });
   </script>
 </body>
 </html>
