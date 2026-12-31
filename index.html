@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111210">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="description" content="Conserto de celulares, limpeza de consoles e PCs, manutenção de computadores e criação de sites e banners. Fale com WRC Tech pelo WhatsApp.">
   <meta name="google-site-verification" content="btA0gTiZcrjH0coFhOecsqOsr03AEzmek6OXvdBX3wk">
   <title>WRC Tech — Tecnologia em boas mãos</title>
@@ -108,6 +109,12 @@
     .contact h2 { max-width: 650px; }
     .contact h2 span { color: var(--lime); }
     .contact-copy { margin: 20px 0 0; color: var(--muted); font-size: 13px; }
+    .process { border-top: 1px solid var(--line); }
+    .process-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .process-step { min-height: 190px; padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .process-step .mono { color: var(--lime); }
+    .process-step h3 { margin: 34px 0 10px; font-size: 18px; font-weight: 600; }
+    .process-step p { max-width: 300px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.75; }
     .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 19px; min-width: 220px; }
     .contact-actions .button { min-width: 205px; }
     .contact-social { color: #d0d1c9; font-size: 12px; }
@@ -159,6 +166,9 @@
       .contact { padding: 80px 0; }
       .contact-layout { align-items: flex-start; flex-direction: column; }
       .contact-actions { gap: 17px; margin-top: 8px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { min-height: auto; padding: 21px 17px; }
+      .process-step h3 { margin-top: 18px; }
       .chat-launcher { right: 16px; bottom: 16px; }
       .chat-panel { right: 16px; bottom: 76px; width: calc(100vw - 32px); height: min(560px, calc(100svh - 98px)); min-height: 360px; }
     }
@@ -201,7 +211,12 @@
     .chat-send { display: grid; width: 40px; flex: 0 0 40px; place-items: center; border: 1px solid var(--lime); background: var(--lime); color: var(--ink); font: 20px var(--mono); cursor: pointer; }
     .chat-send:disabled { cursor: wait; opacity: .55; }
     .chat-note { margin: 0; padding: 0 14px 12px; color: #95968e; font: 9px/1.5 var(--mono); }
+    .chat-note a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
     .chat-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; clip-path: inset(50%); }
+    .sound-toggle { position: fixed; z-index: 38; left: 22px; bottom: 22px; display: inline-flex; min-height: 46px; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--line); background: rgba(25,26,23,.94); color: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: 11px; font-weight: 700; cursor: pointer; transition: border-color .2s, color .2s, transform .2s; }
+    .sound-toggle:hover, .sound-toggle[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+    .sound-toggle:active { transform: translateY(1px); }
+    .sound-icon { font: 19px var(--mono); line-height: 1; }
     @keyframes chat-in { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: none; } }
   </style>
 </head>
@@ -274,23 +289,35 @@
       <div class="about-visual reveal"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1100&q=85" alt="Técnico trabalhando em uma bancada de eletrônica" loading="lazy"><div class="about-stamp"><strong>WRC</strong><span>Tecnologia com atenção</span></div></div>
       <div class="about-copy reveal"><p class="section-kicker mono">03 / Sobre o trabalho</p><h2>Confiança em cada etapa.</h2><p>Sou WRC Souza. Trabalho com tecnologia de um jeito próximo e cuidadoso: entendendo o que você precisa, explicando o caminho e tratando cada aparelho ou projeto com atenção.</p><p>Seja para recuperar um equipamento ou tirar uma ideia digital do papel, pode me chamar e a gente conversa.</p><div class="about-points"><span class="about-point">Atendimento direto</span><span class="about-point">Cuidado nos detalhes</span><span class="about-point">Serviços personalizados</span><span class="about-point">Tecnologia sem complicação</span></div></div>
     </section>
+    <section class="section shell process" id="etapas">
+      <div class="section-head reveal">
+        <div><p class="section-kicker mono">04 / Como funciona</p><h2>Do primeiro contato ao próximo passo.</h2></div>
+        <p class="section-intro">Conversa direta para entender sua necessidade e alinhar o que faz sentido.</p>
+      </div>
+      <div class="process-grid">
+        <article class="process-step reveal"><span class="mono">01 / CONVERSA</span><h3>Conte o que precisa</h3><p>Descreva o aparelho, problema ou ideia pelo WhatsApp.</p></article>
+        <article class="process-step reveal"><span class="mono">02 / ALINHAMENTO</span><h3>Entendemos os detalhes</h3><p>Modelo, objetivo e disponibilidade ajudam a orientar a conversa.</p></article>
+        <article class="process-step reveal"><span class="mono">03 / PRÓXIMO PASSO</span><h3>Decida com clareza</h3><p>Valores e prazos são combinados diretamente antes de confirmar.</p></article>
+      </div>
+    </section>
     <section class="contact" id="contato">
       <div class="shell contact-layout">
-        <div class="reveal"><p class="section-kicker mono">04 / Vamos conversar</p><h2>Tem algo precisando<br>de <span>atenção?</span></h2><p class="contact-copy">Me conta o que você precisa. A gente encontra o melhor caminho.</p></div>
+        <div class="reveal"><p class="section-kicker mono">05 / Vamos conversar</p><h2>Tem algo precisando<br>de <span>atenção?</span></h2><p class="contact-copy">Atendimento no Rio de Janeiro. Horários, disponibilidade e orçamento são confirmados pelo WhatsApp.</p></div>
         <div class="contact-actions reveal"><a class="button" href="https://wa.me/5521971760267" target="_blank" rel="noopener">CHAMAR NO WHATSAPP <span>↗</span></a><a class="contact-social" href="https://www.instagram.com/wrc.souzax_/" target="_blank" rel="noopener">Instagram @wrc.souzax_ ↗</a><span class="mono muted">+55 (21) 97176-0267</span></div>
       </div>
     </section>
   </main>
-  <footer><div class="shell footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">W</span> WRC <span class="muted">TECH</span></a><span>© <span id="year">2026</span> WRC Tech</span><a href="https://www.instagram.com/wrc.souzax_/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div></footer>
+  <footer><div class="shell footer-inner"><a class="brand" href="#inicio"><span class="brand-mark">W</span> WRC <span class="muted">TECH</span></a><span>© <span id="year">2026</span> WRC Tech</span><a href="privacidade.html">PRIVACIDADE</a><a href="https://www.instagram.com/wrc.souzax_/" target="_blank" rel="noopener">INSTAGRAM ↗</a></div></footer>
+  <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Ativar música ambiente" title="Ativar música ambiente"><span class="sound-icon" aria-hidden="true">♫</span><span id="sound-label">Som ambiente</span></button>
     <button class="chat-launcher" id="chat-launcher" type="button" aria-controls="chat-panel" aria-expanded="false" aria-label="Abrir assistente de dúvidas" title="Abrir assistente de dúvidas"><span class="chat-launcher-icon" aria-hidden="true">?</span><span>Tirar dúvidas</span></button>
     <section class="chat-panel" id="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
-      <header class="chat-header"><div><p class="chat-eyebrow mono">WRC TECH / GEMINI</p><h2 id="chat-title">Posso ajudar?</h2></div><button class="chat-close" id="chat-close" type="button" aria-label="Fechar assistente">×</button></header>
+    <header class="chat-header"><div><p class="chat-eyebrow mono">WRC TECH / ASSISTENTE</p><h2 id="chat-title">Posso ajudar?</h2></div><button class="chat-close" id="chat-close" type="button" aria-label="Fechar assistente">×</button></header>
       <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
         <div class="chat-bubble"><p>Oi! Posso tirar dúvidas sobre os serviços. O que você quer saber?</p></div>
         <div class="chat-suggestions" role="group" aria-label="Perguntas sugeridas"><button class="chat-suggestion" type="button" data-question="Quais serviços você faz?">Serviços</button><button class="chat-suggestion" type="button" data-question="Você limpa consoles?">Limpeza de consoles</button><button class="chat-suggestion" type="button" data-question="Você cria sites?">Criação de sites</button></div>
       </div>
       <form class="chat-form" id="chat-form"><label class="chat-sr-only" for="chat-input">Escreva sua dúvida</label><input class="chat-input" id="chat-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Escreva sua dúvida..." required><button class="chat-send" id="chat-send" type="submit" aria-label="Enviar dúvida">↑</button></form>
-      <p class="chat-note">Respostas via Gemini. Não envie dados pessoais. <a href="https://wa.me/5521971760267" target="_blank" rel="noopener">Valores e prazos no WhatsApp ↗</a></p>
+      <p class="chat-note">Assistente Gemini em configuração. Não envie dados pessoais. <a href="https://wa.me/5521971760267" target="_blank" rel="noopener">Atendimento no WhatsApp ↗</a></p>
     </section>
   <script>
     const header = document.querySelector('.header');
@@ -427,6 +454,106 @@
     });
     chatSuggestions.forEach((button) => {
       button.addEventListener('click', () => sendChatMessage(button.dataset.question || button.textContent));
+    });
+
+    const soundToggle = document.querySelector('#sound-toggle');
+    const soundLabel = document.querySelector('#sound-label');
+    let ambientContext = null;
+    let ambientMasterGain = null;
+    let ambientTimer = null;
+    let ambientChordIndex = 0;
+    const ambientChords = [
+      [130.81, 164.81, 196, 261.63],
+      [110, 146.83, 174.61, 220],
+      [98, 130.81, 164.81, 196],
+      [116.54, 146.83, 174.61, 233.08]
+    ];
+
+    function updateSoundControl(isPlaying, label = isPlaying ? 'Pausar música' : 'Som ambiente') {
+      soundToggle.setAttribute('aria-pressed', String(isPlaying));
+      soundToggle.setAttribute('aria-label', isPlaying ? 'Pausar música ambiente' : 'Ativar música ambiente');
+      soundToggle.title = isPlaying ? 'Pausar música ambiente' : 'Ativar música ambiente';
+      soundLabel.textContent = label;
+    }
+
+    function stopAmbientMusic() {
+      if (ambientTimer) window.clearTimeout(ambientTimer);
+      ambientTimer = null;
+
+      const context = ambientContext;
+      const masterGain = ambientMasterGain;
+      ambientContext = null;
+      ambientMasterGain = null;
+
+      if (context && context.state !== 'closed') {
+        if (masterGain && context.state === 'running') {
+          const now = context.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setTargetAtTime(0, now, 0.12);
+        }
+        window.setTimeout(() => context.close().catch(() => {}), 450);
+      }
+
+      updateSoundControl(false);
+    }
+
+    async function startAmbientMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) {
+        updateSoundControl(false, 'Áudio indisponível');
+        return;
+      }
+
+      const context = new AudioContextClass();
+      const masterGain = context.createGain();
+      masterGain.gain.value = 0.16;
+      masterGain.connect(context.destination);
+      ambientContext = context;
+      ambientMasterGain = masterGain;
+      await context.resume();
+
+      function playChord() {
+        if (ambientContext !== context || context.state !== 'running') return;
+
+        const now = context.currentTime;
+        ambientChords[ambientChordIndex].forEach((frequency, index) => {
+          const oscillator = context.createOscillator();
+          const voiceGain = context.createGain();
+          oscillator.type = 'sine';
+          oscillator.frequency.setValueAtTime(frequency, now);
+          voiceGain.gain.setValueAtTime(0, now);
+          voiceGain.gain.linearRampToValueAtTime(index === 3 ? 0.08 : 0.13, now + 1.4);
+          voiceGain.gain.setTargetAtTime(0.001, now + 7, 0.9);
+          oscillator.connect(voiceGain);
+          voiceGain.connect(masterGain);
+          oscillator.onended = () => {
+            oscillator.disconnect();
+            voiceGain.disconnect();
+          };
+          oscillator.start(now);
+          oscillator.stop(now + 10);
+        });
+
+        ambientChordIndex = (ambientChordIndex + 1) % ambientChords.length;
+        ambientTimer = window.setTimeout(playChord, 8500);
+      }
+
+      playChord();
+      updateSoundControl(true, 'Pausar música');
+    }
+
+    soundToggle.addEventListener('click', async () => {
+      if (ambientContext) {
+        stopAmbientMusic();
+        return;
+      }
+
+      try {
+        await startAmbientMusic();
+      } catch {
+        stopAmbientMusic();
+        updateSoundControl(false, 'Áudio indisponível');
+      }
     });
   </script>
 </body>

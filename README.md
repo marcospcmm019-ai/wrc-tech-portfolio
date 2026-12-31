@@ -14,6 +14,11 @@ Portfólio profissional de WRC Souza, com destaque para serviços de tecnologia,
 - Manutenção de computadores
 - Criação de sites
 - Criação de banners e artes
+- Atendimento explicado em três etapas
+- Atendimento direto via WhatsApp
+- Assistente Gemini em configuração
+- Música ambiente opcional, ativada pelo visitante
+- Página de privacidade e informações de atendimento
 
 ## Tecnologias
 
@@ -22,6 +27,8 @@ Portfólio profissional de WRC Souza, com destaque para serviços de tecnologia,
 - JavaScript
 - Layout responsivo
 - Animações e efeitos de interação
+- Web Audio API para música ambiente original, sem autoplay
+- Web Audio API com início manual e controle de pausa
 - GitHub Pages
 
 ## Prévia
@@ -38,3 +45,4 @@ Portfólio profissional de WRC Souza, com destaque para serviços de tecnologia,
 
 - WhatsApp: [+55 (21) 97176-0267](https://wa.me/5521971760267)
 - Instagram: [@wrc.souzax_](https://www.instagram.com/wrc.souzax_/)
+- Privacidade: [Política de privacidade](./privacidade.html)
